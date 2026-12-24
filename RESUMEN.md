@@ -4,7 +4,7 @@
 
 - Base anterior: kernel `p355m-65` e imagen `ipad-sd-18`, con rotación y Bluetooth verificados en la tablet.
 - Tarjeta de 16 GB: 90 aplicaciones, partición iOS y partición de arranque; arranque sin PC verificado.
-- Últimos resultados: kernel `p355m-80`, con unión automática al Wi-Fi, ahorro WFI, vídeo H.264, sonido Bluetooth, funda y botones de volumen comprobados en la tablet.
+- Últimos resultados: kernel `p355m-147put`, con las dos cámaras, fotos y grabación de vídeo sin sonido, además de altavoz, Wi-Fi, Bluetooth, funda y botones comprobados en la tablet.
 
 ## Qué incluye cada kernel, 27 a 77
 
@@ -93,7 +93,7 @@ Ajustes muestra la lista, permite olvidar una red, detecta contraseña incorrect
 
 ## Sonido y vídeo
 
-El servicio multimedia quedó vivo en la tarjeta 21 y reproduce señales silenciosas; las teclas y los inicios/paradas tienen estado parcial. El sonido Bluetooth se comprobó con auriculares reales el 24 de diciembre. El vídeo H.264 se reproduce en Safari y en YouTube a 360p. Los botones de volumen funcionan desde el kernel 80 y el altavoz desde el 82.
+El servicio multimedia quedó vivo en la tarjeta 21 y reproduce señales silenciosas; las teclas y los inicios/paradas tienen estado parcial. El sonido Bluetooth se comprobó con auriculares reales el 24 de diciembre. El vídeo H.264 se reproduce en Safari y en YouTube a 360p. Los botones de volumen funcionan desde el kernel 80 y el altavoz desde el 82. La grabación de vídeo usa un codificador H.264 por software desde el kernel 147put.
 
 ## Batería y suspensión
 

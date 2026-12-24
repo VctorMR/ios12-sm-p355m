@@ -61,6 +61,8 @@
 | 24 de diciembre, 10:33-10:48 | Caché 136 | Medido: la portada de YouTube parada pasa de 18 a 6,5 s de procesador por minuto. | Una sola capa animada provocaba 57 recorridos por segundo de 1254 capas sin dibujar nada; ahora se espera 50 ms tras un recorrido vacío. |
 | 24 de diciembre, 10:40-10:50 | Kernels 140 y 142 | Verificado: la app Cámara muestra primero barras de prueba y después la cámara real, 1518 imágenes seguidas sin cortes. | Dos caídas del servicio multimedia: una lista que debía ser modificable y unos datos que iOS lee de la propia imagen sin comprobar si existen. |
 | 24 de diciembre, 11:06-11:15 | Caché 144 y kernel 145 | Verificado: foto tomada y guardada en Fotos. El kernel 145 quedó en la tarjeta. | iOS devolvía un error si no había compresor JPEG por hardware, sin probar el suyo por software. Se cambió una instrucción. |
+| 24 de diciembre, 11:29-11:54 | Kernels 146, 149 y 150 | Verificado: cámara trasera en vivo a 15 imágenes por segundo, cambio entre cámaras y foto guardada. El encendido de la cámara baja de 2,8 a 0,22 s. | Media imagen salía constante: un registro del sensor no correspondía a la velocidad del enlace. Además cada línea se rellena hasta un múltiplo de 8 bytes. |
+| 24 de diciembre, 12:01-12:10 | Kernel 147put | Verificado: vídeo de 10 s grabado con la cámara trasera y reproducido en Fotos, 149 imágenes sin errores y 9 saltadas. | iOS pedía 1920x1080, el tamaño del iPad que imita la tablet, y el codificador lo rechazaba. Se corrigieron las medidas en el archivo de ajustes de cámara. |
 
 ## Causas principales y correcciones
 

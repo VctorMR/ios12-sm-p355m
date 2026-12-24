@@ -82,6 +82,10 @@ Las fotos no se guardaban y ningún registro lo explicaba. iOS envía sus mensaj
 
 El complemento de la cámara se puede enviar por USB con iOS en marcha: cada intento cuesta unos 30 s en lugar de compilar el kernel y arrancar de nuevo.
 
+## Los ajustes del iPad que se imita
+
+La tablet se presenta como un iPad mini 2, y iOS toma de ahí tamaños y límites sin preguntar a la cámara. La grabación falló porque la calidad alta de ese iPad es 1920x1080. Cuando una función falla con el controlador ya correcto, conviene revisar qué supone iOS de ese modelo.
+
 ## Costo de tiempo
 
 Preparar la tarjeta de 16 GB ocupó 149 s y una escritura completa tomó unos 26 minutos. Conservar la tarjeta evita repetir el trabajo inicial y la espera de 300 s consumía varios minutos al arrancar antes de la corrección. Las pruebas largas hay que ejecutarlas sin escribir cambios nuevos a ciegas: primero una tarjeta, luego una sola corrección.
