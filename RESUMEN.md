@@ -2,9 +2,11 @@
 
 ## Versiones actuales
 
-- Kernel actual: `p355m-44`.
-- Imagen de tarjeta actual: `ipad-sd-10`.
-- `ipad-sd-11` está en preparación y contiene cinco cambios de reparto de dibujo en CPU y prioridad. No está escrita en la tarjeta.
+- Kernel actual: `p355m-45`, aceptado por el propietario como base.
+- Imagen de tarjeta actual: `ipad-sd-12`, escrita, verificada y aceptada por el propietario como base.
+- `p355m-45` = `p355m-44` + el profiler opcional del kernel de la tarea 65; el profiler está desactivado por defecto.
+- `ipad-sd-11` añadió a la 10 cinco cambios de reparto y prioridad del dibujo entre CPU.
+- `ipad-sd-12` añade sobre la 11 los bucles de dibujo NEON de la tarea 65 y quita una sombra de pantalla completa en la pantalla de inicio; no se hizo una comparación fija entre las imágenes 11 y 12.
 
 ## Qué incluye cada kernel, 27 a 44
 
@@ -28,6 +30,7 @@
 | `p355m-42` | `60a`: retiene los cambios de archivos en los últimos 25 s para que el guardado final termine; `60b`: registro del diario; `60c`: diario HFS de 640 KB; `61a`: menos esperas activas a la tarjeta. |
 | `p355m-43` | Añadió las optimizaciones de pantalla `61b` a `61f`: región cambiada, copia rápida, tick de 60 Hz y diagnósticos. |
 | `p355m-44` | Añadió el profiler `64a` de muestras de backboardd y SpringBoard. |
+| `p355m-45` | Añade el profiler del kernel de tarea 65 sobre `p355m-44`; permanece desactivado por defecto. |
 
 ## Cómo se hace una ejecución
 

@@ -16,6 +16,10 @@ Esperar 100 µs repetidamente produjo 7700 wake-ups por segundo y millones de es
 
 Una copia completa de panel puede ser más lenta que copiar solo el rectángulo cambiado. Al validar rectángulos inválidos y renovar periódicamente toda la pantalla se evita mantener píxeles viejos. La lectura anticipada y NEON redujeron la copia desde 3020 hasta 944 µs por MiB en la prueba. Verificado parcialmente: el resultado NEON final requiere pruebas de imagen.
 
+## Imagen 11 y optimización 12
+
+La imagen 11 confirmó el beneficio del reparto entre CPU con mediciones de uso similar: 16,8 a 22,0 FPS. La imagen 12 añadió bucles NEON y quitó una sombra que cubría toda la pantalla de inicio (el profiler del kernel es de `p355m-45`, no de la imagen), pero su ejecución ponderada tuvo 39 FPS por estar casi toda en 2048. Las ventanas grandes siguen cerca de 18-22 FPS; no hay ganancia probada para 12 respecto de 11 ni medición del Centro de Control.
+
 ## Copia parcial y arrastre
 
 No todas las superficies se pueden tratar como una copia parcial segura. QuartzCore entrega cajas válidas, pero capas nuevas, superficies distintas o una comparación insegura requieren copia completa. Los diagnósticos de arrastre muestran que limitar la primera toma de dedo a solo 2 segundos es insuficiente en esta tablet. Verificado en log.

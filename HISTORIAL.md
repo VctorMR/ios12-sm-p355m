@@ -35,6 +35,9 @@
 | 21:13-21:19 | stage43c | Verificado: Safari confirmó arreglo y copia de panel más rápida. | Part copy y lectura anticipada redujeron mucho el coste de copia. |
 | 21:22-21:29 | stage43s | Verificado: no hubo abortos y la copia bajó a 1,1 ms por frame. | El dibujo de iOS quedó como principal parte de cada frame. |
 | 21:41-21:48 | stage44p | Verificado: profiler recogió costes de backboardd y 59 % de trabajo de helpers. | Ajustes cerró al abrir Contactos y Siri siguió abortando. |
+| 22:03-22:09 | stage44p ejecución 2 | Verificado con `ipad-sd-11`: 16,8 a 22,0 FPS ponderados con uso similar; 59,6 a 45,5 ms por frame y 2274 a 3138 frames. | El reparto entre CPU mostró una mejora medible de fluidez en una ejecución de comparación. |
+| 22:22-22:28 | stage45p ejecución 1 | Verificado con `ipad-sd-12`: arrancó, llegó a bloqueo y no tuvo abortos; 17 frames y ninguna interacción. | No hay datos de velocidad ni prueba útil de NEON; no tocar en ejecución anuló la medición. |
+| 22:42-22:49 | stage45p ejecución 2 | Verificado con `ipad-sd-12`: sin abortos, 2066 frames, 135 líneas táctiles y FPS ponderado 39,0 frente a 21,2 (los 22,0 de la fila anterior salen de otra forma de ponderar). | Casi toda la ejecución fue en 2048, que redibujaba poco: la ganancia de la tarjeta 12 no quedó demostrada por los números. |
 
 ## Causas principales y correcciones
 
@@ -47,3 +50,4 @@
 - **Arrastre de iconos:** el proceso del arrastre lo cancelaba si el primer toque tardaba más de 2 s. `ipad-sd-9` subió ese límite a 20 s y el usuario confirmó que los iconos se mueven. La animación de temblor se quitó a propósito.
 - **Escritura excesiva:** el búfer HFS era 128 KB aunque el cálculo esperado era 640 KB. `p355m-42` corrigió el tamaño y confirmó menos comandos y esperas.
 - **Dibujo lento:** las copias completas esperaban reglas y usaban una sola vía de memoria. `p355m-43` añadió región cambiada, prefetch, ticks exactos y dos CPU en copias grandes; las mediciones quedaron verificadas.
+- **Reparto de trabajo:** `ipad-sd-11` pasó de 16,8 a 22,0 FPS ponderados con uso similar. La tarjeta `ipad-sd-12` llegó a 39 FPS en una ejecución dominada por 2048, pero la ganancia no se puede atribuir a la tarjeta por falta de una comparación fija. El Centro de Control no fue medido y el propietario considera mejor el rendimiento.

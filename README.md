@@ -2,6 +2,8 @@
 
 Este proyecto pretende portar el iOS 12.5.7 de iPad al Samsung SM-P355M con SoC MSM8916. El arranque se hace desde RAM, con lk2nd cargado en memoria, y el sistema iOS usa una microSD; la memoria interna no se escribe ni se modifica.
 
+Base actual aceptada: kernel `p355m-45` e imagen `ipad-sd-12`, ambos iniciados y usados en la tablet. `p355m-45` añade sobre `p355m-44` el profiler del kernel de tarea 65, desactivado por defecto.
+
 El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado siguiente distingue entre pruebas verificadas en tablet, resultados parciales y trabajo aún pendiente.
 
 ## Estado
@@ -10,7 +12,7 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 |---|---|---|
 | Arranque desde RAM y iPad 768x1024 | Verificado | El kernel y la interfaz iPad llegaron a la pantalla de bloqueo y al inicio. |
 | Arranque en 1, 2 y 4 CPU | Verificado | 1 CPU, 2 CPU y 4 CPU estuvieron en línea en ejecuciones separadas. |
-| microSD y sistema iOS leído/escrito | Verificado | La tarjeta `ipad-sd-10` se inició y mantuvo el sistema iOS; no usa la memoria interna. |
+| microSD y sistema iOS leído/escrito | Verificado | Las tarjetas `ipad-sd-10`, `11` y `12` se iniciaron y mantuvieron el sistema iOS; no usan la memoria interna. |
 | 2048 | Verificado | Abrió y se pudo jugar en una prueba de 20 minutos. |
 | Ajustes | Parcial | Abrió y varias páginas funcionaron; se cerró al entrar en la entrada Contactos. |
 | Batería y pantalla apagada | Parcial | La batería y el cable se leen; el apagado y encendido de la pantalla funciona, pero quedan casos de desconexión por confirmar. |
@@ -22,7 +24,7 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 | Wi-Fi y Bluetooth | No probados | No se confirmó funcionamiento. |
 | Sonido y volumen | Parcial | Los botones de volumen se leen; no se confirmó reproducción ni volumen multimedia completo. |
 | GPU | No probado | La implementación gráfica de Adreno no se realizó; queda al final. |
-| iPadOS 13 | No probado | No forma parte del estado actual. |
+| iPadOS 13 | Solo estudio | Puede quedar como experimento posterior, no como sustituto del sistema actual. |
 
 ## Rendimiento medido
 
@@ -33,6 +35,8 @@ La comparación usa muestras distintas y no debe interpretarse como una prueba d
 | 1 | 9 | 13 | `stage38a`, 17 muestras |
 | 2 | 14 | 30 | `stage38t`, 56 muestras |
 | 4 | 17 | 36 | `stage41r`, 47 muestras |
+| 4 | 16,8-22,0 | 42 | `stage44p` ejecución 1 a ejecución 2, con `ipad-sd-10` y `11`; uso similar |
+| 4 | 39,0 ponderado | 59 | `stage45p` ejecución 2 con `ipad-sd-12`; mayoría en 2048, no comparable |
 
 | Operación | Medición | Estado |
 |---|---:|---|
