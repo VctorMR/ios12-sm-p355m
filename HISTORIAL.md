@@ -57,6 +57,10 @@
 | 24 de diciembre, 09:35 | Kernel 82 | Verificado con micrófono y por el usuario: altavoz de la tablet y botones de volumen. Vídeo a 26-32 imágenes por segundo. | Un argumento de diagnóstico dejó la fecha en noviembre y rompía las páginas https; se quitó. |
 | 24 de diciembre, 09:51 | Kernels de prueba 127, 129 y 131 | Verificado: la cámara frontal responde y entrega fotos de 800x600 sin errores. | La primera foto salió oscura: solo cabía una imagen en el tiempo límite. Con 10 imágenes la exposición se ajusta. |
 | 24 de diciembre, 08:54 | Kernel 80 | Verificado: los botones de volumen muestran y cambian el nivel sin bloquear la interfaz. | Estaban desactivados desde que faltaba `mediaserverd`. La prueba se hizo enviando la tecla por USB. |
+| 24 de diciembre, 10:18 | Kernel 84 | Verificado con capturas: al encender ya no se ven imágenes antiguas; el panel se pinta de negro al apagarse. | La luz se enciende 1,2 s antes de que iOS dibuje. El primer límite de seguridad (1 s) saltaba antes de tiempo; quedó en 4 s. |
+| 24 de diciembre, 10:33-10:48 | Caché 136 | Medido: la portada de YouTube parada pasa de 18 a 6,5 s de procesador por minuto. | Una sola capa animada provocaba 57 recorridos por segundo de 1254 capas sin dibujar nada; ahora se espera 50 ms tras un recorrido vacío. |
+| 24 de diciembre, 10:40-10:50 | Kernels 140 y 142 | Verificado: la app Cámara muestra primero barras de prueba y después la cámara real, 1518 imágenes seguidas sin cortes. | Dos caídas del servicio multimedia: una lista que debía ser modificable y unos datos que iOS lee de la propia imagen sin comprobar si existen. |
+| 24 de diciembre, 11:06-11:15 | Caché 144 y kernel 145 | Verificado: foto tomada y guardada en Fotos. El kernel 145 quedó en la tarjeta. | iOS devolvía un error si no había compresor JPEG por hardware, sin probar el suyo por software. Se cambió una instrucción. |
 
 ## Causas principales y correcciones
 

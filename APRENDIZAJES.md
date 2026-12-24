@@ -74,6 +74,14 @@ Una medida de emergencia (no dormir, `wfi=0`) siguió puesta después de corregi
 
 La portada de YouTube parecía lenta por dibujar sin GPU. El medidor mostró que cerca del 65 % del tiempo se va en recorrer la lista de capas, no en pintar píxeles: una GPU no lo arreglaría.
 
+## Leer los mensajes internos de iOS
+
+Las fotos no se guardaban y ningún registro lo explicaba. iOS envía sus mensajes a un registro interno que aquí no se veía; un byte en la memoria de cada proceso los manda también a la salida de errores. Con una orden por USB para activarlo en cualquier app, el error apareció en la primera prueba. Conviene tener esta herramienta antes de desensamblar.
+
+## Cambiar una pieza sin reiniciar
+
+El complemento de la cámara se puede enviar por USB con iOS en marcha: cada intento cuesta unos 30 s en lugar de compilar el kernel y arrancar de nuevo.
+
 ## Costo de tiempo
 
 Preparar la tarjeta de 16 GB ocupó 149 s y una escritura completa tomó unos 26 minutos. Conservar la tarjeta evita repetir el trabajo inicial y la espera de 300 s consumía varios minutos al arrancar antes de la corrección. Las pruebas largas hay que ejecutarlas sin escribir cambios nuevos a ciegas: primero una tarjeta, luego una sola corrección.
