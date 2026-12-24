@@ -2,7 +2,7 @@
 
 Este proyecto pretende portar el iOS 12.5.7 de iPad al Samsung SM-P355M con SoC MSM8916. El arranque se hace desde RAM, con lk2nd cargado en memoria, y el sistema iOS usa una microSD; la memoria interna no se escribe ni se modifica.
 
-Base actual aceptada: kernel `p355m-53` e imagen `ipad-sd-14`, iniciados y usados en la tablet. La tarjeta 14 incluye la protección de Safari, «Wi-Fi settings» y Bluetooth.
+Base aceptada para arranque, rotación y Bluetooth: kernel `p355m-65` e imagen `ipad-sd-18`. El kernel `p355m-66b` añadió apagado y reinicio verificados; `p355m-67` añade Wi-Fi desde Ajustes y aún no se ha probado en la tablet.
 
 El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado siguiente distingue entre pruebas verificadas en tablet, resultados parciales y trabajo aún pendiente.
 
@@ -22,8 +22,12 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 | Apagado con batería vacía | No verificado | No existe una prueba que confirme el apagado automático por batería vacía. |
 | CPU vuelve después de enfriarse | No verificado | No se confirmó la vuelta de la CPU secundaria después de enfriarse. |
 | Red por USB | Verificado | Internet por PC con NCM y dirección obtenida por DHCP. |
-| Wi-Fi | Verificado | El usuario confirmó el 24 de diciembre que la tablet navegaba por Wi-Fi con la red USB desactivada; el interruptor de Ajustes no controla esta red y la red está fijada en la imagen de tarjeta. |
-| Página de Bluetooth y emparejamiento | No funciona aún | Con el kernel 53 y la tarjeta 14, la página de Bluetooth no aparece en Ajustes; el emparejamiento no se ha probado. |
+| Wi-Fi fijado en la tarjeta | Verificado | El usuario confirmó navegación con la red USB desactivada; la red estaba fijada en la tarjeta y Ajustes no la controlaba. |
+| Wi-Fi desde Ajustes | Preparado, no probado | El kernel 67 implementa selección, búsqueda y asociación; aún no se ha probado en la tablet. |
+| Bluetooth encendido, búsqueda y emparejamiento | Verificado | Con el kernel 65 y la tarjeta 18 se verificaron encendido/apagado, búsqueda clásica y LE, emparejamiento y auriculares conectados. |
+| Reconexión Bluetooth tras reiniciar | Verificado | Los auriculares se reconectaron con las claves guardadas sin emparejar de nuevo. |
+| Sonido Bluetooth | No verificado | La conexión no usa la tubería Skywalk ausente; falta completar el anillo compartido y la ruta de audio. |
+| Entrada por teclado Bluetooth | No verificado | El emparejamiento no crea `IOHIDResource`; no se confirmó escritura con teclado. |
 | Radio | Parcial | Alimentación, firmware 1.5.1.2, calibración, respuestas HCI de Bluetooth y escaneo pasivo de 31 redes quedaron verificados. |
 | Sonido y volumen | No verificados | Los botones de volumen se leen; no se confirmó reproducción ni volumen multimedia completo. |
 | Vídeo | No verificado | No se confirmó reproducción de vídeo. |

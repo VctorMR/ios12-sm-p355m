@@ -47,3 +47,17 @@ El watchdog se armó a 23 segundos y pasó una ejecución de 120 segundos sin fa
 ## Temperatura
 
 Bajar el límite a 43 C permitió ver actuar la protección sin calentar la tablet: dejó una sola CPU a 46-47 C e iOS siguió funcionando. Con los límites normales (75 y 85 C) no ha hecho falta: el máximo medido es 58 C. La acción crítica a 85 C no se ha probado.
+
+## Bluetooth
+
+El arranque Bluetooth pasó por varias barreras verificables: el entorno del proceso, la caché de launchd, las claves del llavero, el transporte de flujo y la tabla HCI. El chip rechazó el comando 0x0c5b porque no aparecía en sus capacidades; la respuesta y la capacidad debían corregirse antes de continuar. Los comandos del proveedor necesitaron una negativa formada por el primer parámetro y ceros. Con esas correcciones, el enlace quedó encendido y la búsqueda clásica y LE quedaron verificadas.
+
+Al conectar auriculares, `bluetoothd` encontró que XNU no ofrece Skywalk. El proveedor se resolvió con una corrección que evita el nexus; la conexión persistió y se confirmó en reinicio con las claves guardadas. La entrada queda bloqueada por la ausencia de `IOHIDResource` y el sonido por la ruta de audio que aún no existe. Con la tarjeta 18 quedó aceptada la corrección que evita que apagar Bluetooth siga una entrada vacía en la tabla de transporte en `+0x58`.
+
+## Rotación
+
+El acelerómetro respondió en el bus y publicó orientación a iOS. El primer mapa invirtió x/z y el kernel 64 quedó como referencia equivocada. El mapa corregido usa los tres signos opuestos al mapa Android y quedó verificado en la tablet con el kernel 65.
+
+## Control USB, apagado y arranque
+
+El canal UDP sobre USB quedó verificado para pantalla, toque, log y final manual. El menú v100 quedó verificado con "Power off"; el apagado real quedó verificado con el cable desconectado. El arranque desde la tarjeta no está probado. Un arranque normal de Android puede reconstruir o quitar lk2nd de RECOVERY, por lo que no se debe usar hasta establecer la protección necesaria.

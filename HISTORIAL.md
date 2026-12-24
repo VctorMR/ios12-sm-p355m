@@ -42,6 +42,9 @@
 | 23 y 24 de diciembre, 23:58-00:08 | stage51w5 | Verificado: radio encendida, firmware 1.5.1.2, calibración pendiente y cierre limpio. | La lectura de particiones SMEM quedó corregida. |
 | 24 de diciembre, 00:13-00:22 | stage52w5 | Verificado: calibración terminada, respuestas HCI de Bluetooth y escaneo pasivo de 31 redes. | La radio quedó operativa; no se confirmó emparejamiento ni página Bluetooth. |
 | 24 de diciembre, 00:35-00:48 | stage53x6, tarjeta 14 | Verificado por el usuario: navegación por Wi-Fi con la red USB desactivada; el router muestra la tablet. Registro: 14.841 paquetes recibidos y 11.137 enviados, 0 perdidos, 59 °C, 0 fallos. Final manual correcto. La página de Bluetooth no aparece en Ajustes. | El interruptor de Ajustes no controla esta red y la red queda fija en la tarjeta. |
+| 24 de diciembre | Tarjetas 15-18 y kernels 54-65 | Verificado: se habilitó la página y el enlace Bluetooth, se completó el emparejamiento y se corrigieron las señales de rotación. | El transporte encontró errores 0x0c5b y en comandos del proveedor; al conectar audio apareció la ausencia de Skywalk. |
+| 24 de diciembre | kernel 65 y tarjeta 18 | Verificado: auriculares conectados, rotación correcta y reconexión después de reiniciar sin emparejar de nuevo. | Sonido e entrada por teclado siguen sin completar; faltan correcciones separadas. |
+| 24 de diciembre | v100 y kernel 66b | Verificado: menú de arranque, tecla de apagado y apagado con cable desconectado. | El arranque desde la tarjeta y la selección Android no están probados; un arranque Android normal puede retirar lk2nd. |
 
 ## Causas principales y correcciones
 

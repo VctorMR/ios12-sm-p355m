@@ -2,11 +2,11 @@
 
 ## Versiones actuales
 
-- Kernel actual: `p355m-53`, añadido sobre `p355m-52` para usar la red Wi-Fi por `en5` cuando la red USB está desactivada.
-- Imagen de tarjeta actual: `ipad-sd-14`, escrita y verificada en la tablet.
-- `ipad-sd-14` contiene sobre `ipad-sd-12` la protección de Safari, la configuración de Wi-Fi y Bluetooth.
+- Base aceptada: kernel `p355m-65` e imagen `ipad-sd-18`, con rotación y Bluetooth verificados en la tablet.
+- Kernel `p355m-66b`: apagado verificado con cable desconectado.
+- Kernel `p355m-67`: Wi-Fi desde Ajustes construido, aún no probado en la tablet.
 
-## Qué incluye cada kernel, 27 a 53
+## Qué incluye cada kernel, 27 a 67
 
 | Kernel | Qué añadió |
 |---|---|
@@ -37,6 +37,30 @@
 | `p355m-51` | Añadió sobre `p355m-50` la lectura correcta de las particiones SMEM de la radio. |
 | `p355m-52` | Añadió sobre `p355m-51` el seguimiento de calibración y la protección contra el ruido NECP. |
 | `p355m-53` | Añadió sobre `p355m-52` la selección de `en5` para Wi-Fi cuando la red USB está desactivada. |
+| `p355m-54` | Añadió diagnóstico Bluetooth y configuración de dirección; confirmó la carga desde la caché y la necesidad de corregir MobileGestalt. |
+| `p355m-55` | Añadió sobre `p355m-54` la envoltura de claves del llavero usada por Bluetooth. |
+| `p355m-56` | Añadió sobre `p355m-55` el registro de llamadas fallidas y conexiones de Bluetooth. |
+| `p355m-57` | Añadió sobre `p355m-56` el transporte de control Bluetooth por socket de flujo. |
+| `p355m-58` | Añadió sobre `p355m-57` respuestas de prueba y registro de la inicialización HCI. |
+| `p355m-59` | Añadió sobre `p355m-58` el canal USB de control con pantalla, toque y log. |
+| `p355m-60` | Añadió sobre `p355m-59` el soporte del comando HCI 0x0c5b y completó el arranque Bluetooth. |
+| `p355m-61` | Añadió sobre `p355m-60` la negativa repetida de parámetros para comandos del proveedor; dejó Bluetooth encendido y con búsqueda funcional. |
+| `p355m-62` | Añadió el soporte de rotación 93, pero conservó un argumento de arranque demasiado largo; quedó sustituido por el cambio de nombre usado en `p355m-63`. |
+| `p355m-63` | Añadió sobre `p355m-62` la lectura y publicación de rotación con `p3r=1`; confirmó el lector del acelerómetro y reveló signos incorrectos. |
+| `p355m-64` | Aplicó con 93d la corrección parcial de signos x/z; el signo era incorrecto y no se debe arrancar. |
+| `p355m-65` | Aplicó sobre `p355m-63` el mapa correcto de los tres signos; la rotación quedó verificada en la tablet. |
+| `p355m-66` | Añadió sobre `p355m-65` el apagado y menú de arranque; no se debe arrancar por un puntero truncado en `ml_io_map`. |
+| `p355m-66b` | Corrigió sobre `p355m-66` la declaración de `ml_io_map`; el apagado quedó verificado con cable desconectado. |
+| `p355m-67` | Añade sobre `p355m-66b` Wi-Fi desde Ajustes; construido y listo para probar, no probado todavía en la tablet. |
+
+## Tarjetas, 15 a 18
+
+| Tarjeta | Qué añadió | Resultado |
+|---|---|---|
+| `ipad-sd-15` | Correcciones de Bluetooth, Contactos, Siri y telephony de la tarjeta 14. | Contactos dejó de cerrar Ajustes; la fila Bluetooth seguía ausente. |
+| `ipad-sd-16` | Claves Bluetooth por arranque y habilitación de la fila Bluetooth en MobileGestalt. | La página apareció y Bluetooth pudo encenderse; faltaba completar el arranque del transporte. |
+| `ipad-sd-17` | Añadió sobre la tarjeta 16 el cambio que evita el crash de audio por la ausencia de Skywalk. | Auriculares emparejados y conectados; Bluetooth quedó estable. |
+| `ipad-sd-18` | Añadió sobre la tarjeta 17 la corrección del apagado Bluetooth. | Encendido y apagado con el dedo desde Ajustes, y reconexión después de reiniciar, sin emparejar de nuevo. |
 
 ## Cómo se hace una ejecución
 
@@ -63,4 +87,4 @@
 - **Temperatura:** con el límite bajado a 43 C para la prueba, la protección dejó una sola CPU (a 46-47 C). No se ha visto la vuelta de la CPU al enfriarse ni la acción crítica a 85 C.
 - **Batería:** no se confirmó el apagado automático cuando la batería esté vacía.
 - **Tarjeta y cable:** alguna lectura del cable USB es dudosa; desde `p355m-41` se repite antes de mostrar "desconectado". La causa no se conoce.
-- **Bluetooth:** se verificó el enlace de la radio y las respuestas HCI, pero la página no aparece en Ajustes con la tarjeta 14 y el emparejamiento no se ha probado.
+- **Bluetooth:** con las tarjetas 16-18 se verificaron encendido/apagado, búsqueda clásica y LE, emparejamiento y auriculares conectados. La reconexión con claves guardadas quedó verificada después de reiniciar sin emparejar de nuevo. Faltan sonido y entrada desde teclado. No hay Skywalk; el canal de audio compartido y el controlador de teclado siguen pendientes.
