@@ -67,6 +67,9 @@
 | 24 de diciembre, 15:20-15:38 | Kernel 158 | Verificado: vídeo con sonido grabado y reproducido, comprobado con un tono. | Una resta de tiempos sin signo pedía cantidades enormes de silencio y llenaba la memoria. |
 | 24 de diciembre, 15:41-15:43 | Kernel 153gpu | Verificado: la GPU enciende, se identifica y acepta el microcódigo. La primera ejecución de órdenes terminó, pero el controlador la dio por fallida. | Cada paso se comprueba antes de leer un registro que podría bloquear el bus. |
 | 24 de diciembre, 15:48-15:59 | Kernel 159 | Verificado con toques simulados: S Pen como dedo y como lápiz con presión. | iOS distingue el lápiz por un único valor del evento. |
+| 24 de diciembre, 16:33-16:38 | Kernel 162gpu | Verificado: primeros dibujos de la GPU, sin píxeles erróneos, y una escritura fuera de su zona queda bloqueada. | Un punto y coma en una línea de ensamblador anulaba la lectura del reloj; por eso la primera prueba parecía fallida. |
+| 24 de diciembre, 16:49-17:10 | Kernels 161 y 165 | Verificado: instalar, actualizar y borrar una aplicación externa; enfoque automático de la cámara trasera. | Se usa el instalador propio de iOS. |
+| 24 de diciembre, 17:12-17:15 | Kernel 164gpu | Verificado: GPU a 200, 310 y 400 MHz, 220 megapíxeles por segundo al copiar. | El límite es la memoria: 310 MHz rinde igual que 400. |
 
 ## Causas principales y correcciones
 
