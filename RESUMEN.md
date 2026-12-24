@@ -73,7 +73,7 @@
 | `ipad-sd-18` | Añadió sobre la tarjeta 17 la corrección del apagado Bluetooth. | Encendido y apagado con el dedo desde Ajustes, y reconexión después de reiniciar, sin emparejar de nuevo. |
 | `ipad-sd-19` | Tarjeta de 16 GB con partición de arranque, menú y kernel 67. | Primera pantalla de bloqueo verificada; 90 aplicaciones quedaron en la partición iOS. |
 | `ipad-sd-21` | Correcciones de red, audio nulo, CoreImage y base multimedia. | Varias aplicaciones quedaron abiertas y los servicios principales estuvieron vivos en la tablet. |
-| `ipad-sd-23` | Añade sonido Bluetooth y H.264 sobre la tarjeta 21. | Verificada en la tablet: vídeo en Safari y YouTube, y sonido en auriculares. Después solo se cambia su partición de arranque (kernels 79 y 80). |
+| `ipad-sd-23` | Añade sonido Bluetooth y H.264 sobre la tarjeta 21. | Verificada en la tablet: vídeo en Safari y YouTube, y sonido en auriculares. Después solo se cambian su partición de arranque (kernels 79, 80 y 82) y dos archivos del sistema: el dibujo de vídeo acelerado y la salida de sonido al altavoz. |
 
 ## Wi-Fi desde Ajustes
 
@@ -93,7 +93,7 @@ Ajustes muestra la lista, permite olvidar una red, detecta contraseña incorrect
 
 ## Sonido y vídeo
 
-El servicio multimedia quedó vivo en la tarjeta 21 y reproduce señales silenciosas; las teclas y los inicios/paradas tienen estado parcial. El sonido Bluetooth se comprobó con auriculares reales el 24 de diciembre. El vídeo H.264 se reproduce en Safari y en YouTube a 360p. Los botones de volumen funcionan desde el kernel 80.
+El servicio multimedia quedó vivo en la tarjeta 21 y reproduce señales silenciosas; las teclas y los inicios/paradas tienen estado parcial. El sonido Bluetooth se comprobó con auriculares reales el 24 de diciembre. El vídeo H.264 se reproduce en Safari y en YouTube a 360p. Los botones de volumen funcionan desde el kernel 80 y el altavoz desde el 82.
 
 ## Batería y suspensión
 

@@ -31,8 +31,9 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 | Sonido Bluetooth | Verificado | El 24 de diciembre se oyó correctamente en auriculares reales (kernel 79, tarjeta 23), también con vídeo de YouTube. |
 | Entrada por teclado Bluetooth | No verificado | El emparejamiento no crea `IOHIDResource`; no se confirmó escritura con teclado. |
 | Radio | Parcial | Alimentación, firmware 1.5.1.2, calibración, respuestas HCI de Bluetooth y escaneo pasivo de 31 redes quedaron verificados. |
-| Sonido y volumen | Parcial | Los botones de volumen muestran y cambian el nivel (kernel 80, `p355m_keys=2`). El altavoz y la toma de auriculares siguen sin sonido. |
-| Vídeo | Verificado parcialmente | H.264 se reproduce en Safari y YouTube a 360p, con 20-25 imágenes por segundo en pantalla. Falta medir 480p y 720p; dibujar la pantalla gasta más procesador que decodificar. |
+| Sonido y volumen | Verificado (altavoz) | El altavoz suena desde iOS y los botones de volumen cambian el nivel (kernel 82, `p355m_snd=1 p355m_keys=2`). Comprobado con un micrófono y por el usuario. Faltan la toma de auriculares y el micrófono. |
+| Vídeo | Verificado parcialmente | H.264 se reproduce en Safari y YouTube a 360p, con 26-32 imágenes por segundo en pantalla (antes 20-25). La portada de YouTube sigue lenta: cada redibujado tarda unos 0,6 s. Falta medir 480p y 720p. |
+| Cámara frontal | Parcial | El kernel toma fotos de 800x600 con el sensor SR200PC20 (kernel de prueba 131). iOS todavía no la ve: falta la conexión con la app Cámara. La trasera no se ha probado. |
 | Funda con imán | Verificado | Cerrar bloquea y apaga la pantalla; abrir la enciende y desbloquea (kernel 79, sensor en GPIO 52). |
 | GPU | No probado | La implementación gráfica de Adreno no se realizó; queda al final. |
 | iPadOS 13 | Solo estudio | Puede quedar como experimento posterior, no como sustituto del sistema actual. |

@@ -54,6 +54,8 @@
 | 24 de diciembre, 07:41 | Kernel 77 e imagen 23 | Verificado en el host: el decodificador H.264 usa el número de uso de IOSurface. | La reproducción se comprobó después en la tablet. |
 | 24 de diciembre, 08:07 | Kernel 77, tarjeta 23 | Verificado: primer vídeo H.264 en la tablet, con imagen, colores y movimiento correctos. | En ese primer arranque el Wi-Fi fue muy lento hasta apagar y encender Bluetooth; no se repitió en los siguientes y la causa sigue abierta. |
 | 24 de diciembre, 08:41 | Kernel 79 | Verificado por el usuario: sonido Bluetooth, YouTube a 360p y funda con imán. | La primera versión de la funda (kernel 78) no encendía al abrir: consultaba un estado que no cambia cuando iOS apaga la pantalla. |
+| 24 de diciembre, 09:35 | Kernel 82 | Verificado con micrófono y por el usuario: altavoz de la tablet y botones de volumen. Vídeo a 26-32 imágenes por segundo. | Un argumento de diagnóstico dejó la fecha en noviembre y rompía las páginas https; se quitó. |
+| 24 de diciembre, 09:51 | Kernels de prueba 127, 129 y 131 | Verificado: la cámara frontal responde y entrega fotos de 800x600 sin errores. | La primera foto salió oscura: solo cabía una imagen en el tiempo límite. Con 10 imágenes la exposición se ajusta. |
 | 24 de diciembre, 08:54 | Kernel 80 | Verificado: los botones de volumen muestran y cambian el nivel sin bloquear la interfaz. | Estaban desactivados desde que faltaba `mediaserverd`. La prueba se hizo enviando la tecla por USB. |
 
 ## Causas principales y correcciones

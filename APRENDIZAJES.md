@@ -70,6 +70,10 @@ Olvidar una red elimina su entrada y permite elegir otra; una contraseña incorr
 
 Una medida de emergencia (no dormir, `wfi=0`) siguió puesta después de corregir la causa real del cuelgue. Los cuatro núcleos trabajaron al 100 % durante días. Los contadores de reposo lo descubrieron: conviene medir antes de optimizar y revisar los apaños antiguos cuando se arregla su causa.
 
+## Medir antes de culpar a la GPU
+
+La portada de YouTube parecía lenta por dibujar sin GPU. El medidor mostró que cerca del 65 % del tiempo se va en recorrer la lista de capas, no en pintar píxeles: una GPU no lo arreglaría.
+
 ## Costo de tiempo
 
 Preparar la tarjeta de 16 GB ocupó 149 s y una escritura completa tomó unos 26 minutos. Conservar la tarjeta evita repetir el trabajo inicial y la espera de 300 s consumía varios minutos al arrancar antes de la corrección. Las pruebas largas hay que ejecutarlas sin escribir cambios nuevos a ciegas: primero una tarjeta, luego una sola corrección.
