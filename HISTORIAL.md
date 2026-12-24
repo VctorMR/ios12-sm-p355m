@@ -70,6 +70,7 @@
 | 24 de diciembre, 16:33-16:38 | Kernel 162gpu | Verificado: primeros dibujos de la GPU, sin píxeles erróneos, y una escritura fuera de su zona queda bloqueada. | Un punto y coma en una línea de ensamblador anulaba la lectura del reloj; por eso la primera prueba parecía fallida. |
 | 24 de diciembre, 16:49-17:10 | Kernels 161 y 165 | Verificado: instalar, actualizar y borrar una aplicación externa; enfoque automático de la cámara trasera. | Se usa el instalador propio de iOS. |
 | 24 de diciembre, 17:12-17:15 | Kernel 164gpu | Verificado: GPU a 200, 310 y 400 MHz, 220 megapíxeles por segundo al copiar. | El límite es la memoria: 310 MHz rinde igual que 400. |
+| 24 de diciembre, 20:08-20:22 | Kernel 167 | Verificado: «Pantalla» muestra un escritorio simulado a 20 imágenes por segundo; el cable responde en 2-3 ms y el Wi-Fi en 60-230 ms. | El controlador USB no creaba una interfaz de red para iOS. |
 
 ## Causas principales y correcciones
 

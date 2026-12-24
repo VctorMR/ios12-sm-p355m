@@ -39,6 +39,7 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 | Funda con imán | Verificado | Cerrar bloquea y apaga la pantalla; abrir la enciende y desbloquea (kernel 79, sensor en GPIO 52). |
 | GPU | En pruebas | La Adreno 306 dibuja rellenos, imágenes escaladas y transparencias sin errores, a su velocidad de fábrica (400 MHz) y con la memoria aislada. Una pantalla completa con transparencia tarda 7,3 ms. iOS todavía no la usa. |
 | Aplicaciones externas | Verificado | Un `.ipa` propio o libre se instala por USB con iOS en marcha, aparece en el inicio, sobrevive a un reinicio y se borra con el dedo (kernel 165). No sirven las copias cifradas de App Store ni lo que necesite Metal. |
+| Segundo monitor | Verificado sin Mac | La aplicación propia «Pantalla» recibe H.264 de 1024x768 a 20 imágenes por segundo, por Wi-Fi o por cable, y devuelve toques y presión del S Pen. Usa el protocolo público de OpenDisplay. Se probó con un emisor en un PC; falta un Mac real. |
 | Lápiz S Pen | Verificado con toques simulados | El chip contesta y iOS lo reconoce como lápiz, con presión (probado en Safari). Notas guarda los trazos, pero no muestra la tinta; probablemente necesita la GPU. Falta probarlo con el lápiz en la mano. |
 | Reloj del procesador | Verificado | Cuatro núcleos a 1190 MHz, el máximo de fábrica de esta tablet, con 59 C como máximo en las pruebas. Vuelve a 800 MHz con la pantalla apagada. |
 | iPadOS 13 | Solo estudio | Puede quedar como experimento posterior, no como sustituto del sistema actual. |
