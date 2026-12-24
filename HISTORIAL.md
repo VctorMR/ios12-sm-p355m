@@ -63,6 +63,10 @@
 | 24 de diciembre, 11:06-11:15 | Caché 144 y kernel 145 | Verificado: foto tomada y guardada en Fotos. El kernel 145 quedó en la tarjeta. | iOS devolvía un error si no había compresor JPEG por hardware, sin probar el suyo por software. Se cambió una instrucción. |
 | 24 de diciembre, 11:29-11:54 | Kernels 146, 149 y 150 | Verificado: cámara trasera en vivo a 15 imágenes por segundo, cambio entre cámaras y foto guardada. El encendido de la cámara baja de 2,8 a 0,22 s. | Media imagen salía constante: un registro del sensor no correspondía a la velocidad del enlace. Además cada línea se rellena hasta un múltiplo de 8 bytes. |
 | 24 de diciembre, 12:01-12:10 | Kernel 147put | Verificado: vídeo de 10 s grabado con la cámara trasera y reproducido en Fotos, 149 imágenes sin errores y 9 saltadas. | iOS pedía 1920x1080, el tamaño del iPad que imita la tablet, y el codificador lo rechazaba. Se corrigieron las medidas en el archivo de ajustes de cámara. |
+| 24 de diciembre, 14:47-15:10 | Kernel 155 | Verificado: cuatro núcleos a 998, 1094 y 1190 MHz, 12 minutos de aplicaciones sin cierres a 1190 MHz, 59 C como máximo. | Se siguieron los voltajes grabados en el chip y el orden del controlador de fábrica. |
+| 24 de diciembre, 15:20-15:38 | Kernel 158 | Verificado: vídeo con sonido grabado y reproducido, comprobado con un tono. | Una resta de tiempos sin signo pedía cantidades enormes de silencio y llenaba la memoria. |
+| 24 de diciembre, 15:41-15:43 | Kernel 153gpu | Verificado: la GPU enciende, se identifica y acepta el microcódigo. La primera ejecución de órdenes terminó, pero el controlador la dio por fallida. | Cada paso se comprueba antes de leer un registro que podría bloquear el bus. |
+| 24 de diciembre, 15:48-15:59 | Kernel 159 | Verificado con toques simulados: S Pen como dedo y como lápiz con presión. | iOS distingue el lápiz por un único valor del evento. |
 
 ## Causas principales y correcciones
 

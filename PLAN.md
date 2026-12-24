@@ -2,12 +2,14 @@
 
 El siguiente cambio mantiene una prueba por cambio y no continúa si el paso anterior falla.
 
-1. Subir el reloj del procesador de 800 a 1209,6 MHz con los voltajes de fábrica de Samsung. Ayudaría al dibujo, al vídeo y a la grabación, porque todo se hace por software.
-2. Sonido propio de la tablet: el altavoz ya funciona; faltan la toma de auriculares y el micrófono.
-3. Enfoque automático de la cámara trasera. Después, empezar con la GPU. La entrada por teclado Bluetooth sigue pendiente.
-4. Medir la descarga real y confirmar la protección de batería con carga y sin carga.
-5. Mantener rotación, USB, apagado y reinicio como funciones de arranque.
-6. Con la tablet utilizable: lápiz S Pen, aplicaciones externas y estudio de los servicios de Apple.
+1. GPU: ejecutar órdenes, memoria propia y aislada, primer dibujo; después, conectarla con iOS (Metal).
+2. Enfoque automático de la cámara trasera.
+3. Instalar aplicaciones externas en la tablet en marcha, solo con licencia que lo permita.
+4. Probar con las manos: lápiz S Pen, auriculares con cable y entrada por teclado Bluetooth.
+5. Medir la descarga real y confirmar la protección de batería con carga y sin carga.
+6. Estudio de los servicios de Apple y de las aplicaciones de segunda pantalla para Mac que funcionen en iOS 12.
 7. Decidir Android desde RAM o con una explicación separada: hoy no se debe iniciar sin decisión del propietario.
+
+Hecho el 24 de diciembre: reloj a 1190 MHz, micrófono, vídeo con sonido y controlador del S Pen.
 
 Versiones más nuevas: se mantiene iOS 12.5.7 como base. iPadOS 13 queda solo como experimento posterior. El techo teórico es iPadOS 18, con confianza baja; no se ha probado ningún sistema superior a 12.

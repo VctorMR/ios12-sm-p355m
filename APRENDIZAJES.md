@@ -86,6 +86,18 @@ El complemento de la cámara se puede enviar por USB con iOS en marcha: cada int
 
 La tablet se presenta como un iPad mini 2, y iOS toma de ahí tamaños y límites sin preguntar a la cámara. La grabación falló porque la calidad alta de ese iPad es 1920x1080. Cuando una función falla con el controlador ya correcto, conviene revisar qué supone iOS de ese modelo.
 
+## Un tick negativo
+
+El reloj de esta tablet va a 19,2 MHz y el de un iPad a 24 MHz. iOS convierte diferencias de tiempo sin signo: si un bloque de sonido llega un tick antes de lo previsto, el resultado es enorme. Con 24 MHz el desbordamiento sale negativo por casualidad y se ignora; con 19,2 MHz sale positivo y el sistema crea silencio hasta agotar la memoria. Bastó cambiar cuatro instrucciones para calcular con signo.
+
+## Límites de memoria en cero
+
+Los umbrales de memoria baja salían de un porcentaje entero que aquí daba cero, así que el sistema nunca cerraba procesos y la tablet se congelaba. Con 32 y 64 MB cierra lo que sobra y sigue funcionando.
+
+## La línea de arranque tiene un final
+
+Solo caben 255 caracteres. Al llenarse se cortaba el último argumento, la fecha, y la tablet arrancaba en otro mes. Los valores fijos están ahora dentro del kernel.
+
 ## Costo de tiempo
 
 Preparar la tarjeta de 16 GB ocupó 149 s y una escritura completa tomó unos 26 minutos. Conservar la tarjeta evita repetir el trabajo inicial y la espera de 300 s consumía varios minutos al arrancar antes de la corrección. Las pruebas largas hay que ejecutarlas sin escribir cambios nuevos a ciegas: primero una tarjeta, luego una sola corrección.

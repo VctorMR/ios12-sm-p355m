@@ -31,13 +31,15 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 | Sonido Bluetooth | Verificado | El 24 de diciembre se oyó correctamente en auriculares reales (kernel 79, tarjeta 23), también con vídeo de YouTube. |
 | Entrada por teclado Bluetooth | No verificado | El emparejamiento no crea `IOHIDResource`; no se confirmó escritura con teclado. |
 | Radio | Parcial | Alimentación, firmware 1.5.1.2, calibración, respuestas HCI de Bluetooth y escaneo pasivo de 31 redes quedaron verificados. |
-| Sonido y volumen | Verificado (altavoz) | El altavoz suena desde iOS y los botones de volumen cambian el nivel (kernel 82, `p355m_snd=1 p355m_keys=2`). Comprobado con un micrófono y por el usuario. Faltan la toma de auriculares y el micrófono. |
+| Sonido y volumen | Verificado (altavoz y micrófono) | El altavoz suena desde iOS, los botones de volumen cambian el nivel y el micrófono graba (kernel 159). La toma de auriculares se detecta, pero no se probó con un conector puesto. |
 | Vídeo | Verificado parcialmente | H.264 se reproduce en Safari y YouTube a 360p, con 26-32 imágenes por segundo en pantalla (antes 20-25). La portada de YouTube parada gasta ahora unos 6 s de procesador por minuto en dibujar (antes 18). Medido en Safari: 480p a tiempo real y 720p a unas 12 imágenes por segundo (el decodificador usa un solo núcleo). |
 | Cámara frontal | Verificado | La app Cámara muestra la imagen en vivo a 15 por segundo y guarda fotos de 800x600 en Fotos (kernel 145). Se apaga al salir, al bloquear o al cerrar la tapa. También funciona en la grabación de vídeo (ver abajo). |
 | Cámara trasera | Verificado parcialmente | Imagen en vivo a 15 por segundo, cambio entre cámaras y fotos de 800x600 (kernel 150). La imagen en bruto del sensor SR544 se convierte por software. Falta el enfoque automático: de cerca se ve borrosa. |
-| Grabación de vídeo | Verificado parcialmente | La app Cámara graba H.264 de 800x600 y Fotos lo reproduce (kernel 147put, codificador OpenH264 por software). Tarda 71 ms por imagen y pierde alrededor del 6 % de las imágenes; todavía sin sonido, porque falta el micrófono. |
+| Grabación de vídeo | Verificado | La app Cámara graba H.264 de 800x600 con sonido y Fotos lo reproduce. Con el procesador a 1190 MHz: 128 imágenes, ninguna perdida, 52 ms por imagen (a 800 MHz eran 75 ms y se perdía cerca del 10 %). |
 | Funda con imán | Verificado | Cerrar bloquea y apaga la pantalla; abrir la enciende y desbloquea (kernel 79, sensor en GPIO 52). |
-| GPU | No probado | La implementación gráfica de Adreno no se realizó; queda al final. |
+| GPU | En pruebas | La Adreno 306 enciende, se identifica, acepta el microcódigo y lee órdenes. Todavía no dibuja nada para iOS. |
+| Lápiz S Pen | Verificado con toques simulados | El chip contesta y iOS lo reconoce como lápiz, con presión (probado en Safari). Notas guarda los trazos, pero no muestra la tinta; probablemente necesita la GPU. Falta probarlo con el lápiz en la mano. |
+| Reloj del procesador | Verificado | Cuatro núcleos a 1190 MHz, el máximo de fábrica de esta tablet, con 59 C como máximo en las pruebas. Vuelve a 800 MHz con la pantalla apagada. |
 | iPadOS 13 | Solo estudio | Puede quedar como experimento posterior, no como sustituto del sistema actual. |
 
 ## Rendimiento medido
