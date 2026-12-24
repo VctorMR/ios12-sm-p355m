@@ -38,6 +38,10 @@
 | 22:03-22:09 | stage44p ejecución 2 | Verificado con `ipad-sd-11`: 16,8 a 22,0 FPS ponderados con uso similar; 59,6 a 45,5 ms por frame y 2274 a 3138 frames. | El reparto entre CPU mostró una mejora medible de fluidez en una ejecución de comparación. |
 | 22:22-22:28 | stage45p ejecución 1 | Verificado con `ipad-sd-12`: arrancó, llegó a bloqueo y no tuvo abortos; 17 frames y ninguna interacción. | No hay datos de velocidad ni prueba útil de NEON; no tocar en ejecución anuló la medición. |
 | 22:42-22:49 | stage45p ejecución 2 | Verificado con `ipad-sd-12`: sin abortos, 2066 frames, 135 líneas táctiles y FPS ponderado 39,0 frente a 21,2 (los 22,0 de la fila anterior salen de otra forma de ponderar). | Casi toda la ejecución fue en 2048, que redibujaba poco: la ganancia de la tarjeta 12 no quedó demostrada por los números. |
+| 23 de diciembre, 23:20-23:39 | stage48u | Verificado: internet por USB desde el PC con NCM y dirección DHCP; se terminó manualmente. | Se confirmó el enlace y también el cierre manual con las teclas táctiles junto a Home. |
+| 23 y 24 de diciembre, 23:58-00:08 | stage51w5 | Verificado: radio encendida, firmware 1.5.1.2, calibración pendiente y cierre limpio. | La lectura de particiones SMEM quedó corregida. |
+| 24 de diciembre, 00:13-00:22 | stage52w5 | Verificado: calibración terminada, respuestas HCI de Bluetooth y escaneo pasivo de 31 redes. | La radio quedó operativa; no se confirmó emparejamiento ni página Bluetooth. |
+| 24 de diciembre, 00:35-00:48 | stage53x6, tarjeta 14 | Verificado por el usuario: navegación por Wi-Fi con la red USB desactivada; el router muestra la tablet. Registro: 14.841 paquetes recibidos y 11.137 enviados, 0 perdidos, 59 °C, 0 fallos. Final manual correcto. La página de Bluetooth no aparece en Ajustes. | El interruptor de Ajustes no controla esta red y la red queda fija en la tarjeta. |
 
 ## Causas principales y correcciones
 

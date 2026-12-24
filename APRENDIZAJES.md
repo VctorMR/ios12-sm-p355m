@@ -32,6 +32,14 @@ El proceso `druid` cancelaba el arrastre si el primer toque tardaba más de 2 se
 
 Safari puede cerrar WebCore cuando una navegación requiere hacer una captura y no existe `AppleM2ScalerCSCDriver`. WebCore no comprobaba el acelerador nulo. La corrección mínima debe evitar llamar al escalador ausente, no crear un servicio falso. Confirmado en una ejecución real de Safari.
 
+## Red por USB y Wi-Fi
+
+La conexión USB por NCM y DHCP funciona desde el PC. El cierre manual puede hacerse manteniendo las teclas táctiles junto a Home hasta que termine la sincronización. La red Wi-Fi quedó fijada en la imagen de tarjeta y no depende del interruptor de Ajustes. Confirmado el 24 de diciembre con la red USB desactivada.
+
+## Cierre de Safari por CoreNLP
+
+La falta de `RequiredAssets_root.bundle` hacía que CoreNLP llamara a un modelo ausente. La protección guardada en la caché impide esas llamadas nulas; el usuario confirmó que las páginas que antes cerraban Safari ahora permanecen abiertas.
+
 ## Watchdog
 
 El watchdog se armó a 23 segundos y pasó una ejecución de 120 segundos sin falso reinicio. Eso verifica el arma y el ticking, no que un congelamiento real obligue a reiniciar. Falta la prueba deliberada del reinicio.

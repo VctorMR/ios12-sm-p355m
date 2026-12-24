@@ -2,13 +2,11 @@
 
 ## Versiones actuales
 
-- Kernel actual: `p355m-45`, aceptado por el propietario como base.
-- Imagen de tarjeta actual: `ipad-sd-12`, escrita, verificada y aceptada por el propietario como base.
-- `p355m-45` = `p355m-44` + el profiler opcional del kernel de la tarea 65; el profiler está desactivado por defecto.
-- `ipad-sd-11` añadió a la 10 cinco cambios de reparto y prioridad del dibujo entre CPU.
-- `ipad-sd-12` añade sobre la 11 los bucles de dibujo NEON de la tarea 65 y quita una sombra de pantalla completa en la pantalla de inicio; no se hizo una comparación fija entre las imágenes 11 y 12.
+- Kernel actual: `p355m-53`, añadido sobre `p355m-52` para usar la red Wi-Fi por `en5` cuando la red USB está desactivada.
+- Imagen de tarjeta actual: `ipad-sd-14`, escrita y verificada en la tablet.
+- `ipad-sd-14` contiene sobre `ipad-sd-12` la protección de Safari, la configuración de Wi-Fi y Bluetooth.
 
-## Qué incluye cada kernel, 27 a 44
+## Qué incluye cada kernel, 27 a 53
 
 | Kernel | Qué añadió |
 |---|---|
@@ -31,6 +29,14 @@
 | `p355m-43` | Añadió las optimizaciones de pantalla `61b` a `61f`: región cambiada, copia rápida, tick de 60 Hz y diagnósticos. |
 | `p355m-44` | Añadió el profiler `64a` de muestras de backboardd y SpringBoard. |
 | `p355m-45` | Añade el profiler del kernel de tarea 65 sobre `p355m-44`; permanece desactivado por defecto. |
+| `p355m-46` | Añadió sobre `p355m-45` la red USB por NCM y el arranque inicial de Wi-Fi y Bluetooth. |
+| `p355m-47` | Añadió sobre `p355m-46` el soporte DHCP de iOS en la interfaz USB. |
+| `p355m-48` | Añadió sobre `p355m-47` el límite de ejecución compatible con la hora real, el final manual y las teclas táctiles. |
+| `p355m-49` | Añadió sobre `p355m-48` la asociación Wi-Fi. |
+| `p355m-50` | Añadió sobre `p355m-49` la lectura de la configuración Wi-Fi guardada en la tarjeta. |
+| `p355m-51` | Añadió sobre `p355m-50` la lectura correcta de las particiones SMEM de la radio. |
+| `p355m-52` | Añadió sobre `p355m-51` el seguimiento de calibración y la protección contra el ruido NECP. |
+| `p355m-53` | Añadió sobre `p355m-52` la selección de `en5` para Wi-Fi cuando la red USB está desactivada. |
 
 ## Cómo se hace una ejecución
 
@@ -52,8 +58,9 @@
 
 ## Fallos conocidos
 
-- **Ajustes:** se cerró al entrar en la entrada Contactos en la ejecución con `p355m-44`.
-- **Siri:** `siriactionsd` abortó varias veces; no existe una solución probada completa.
+- **Ajustes/Contactos:** se cerró al entrar en la entrada Contactos en la ejecución con `p355m-44`; las correcciones 80a están preparadas para la tarjeta 15 y aún no se han probado.
+- **Siri:** `siriactionsd` abortó varias veces; la corrección 80b está preparada para la tarjeta 15 y aún no se ha probado.
 - **Temperatura:** con el límite bajado a 43 C para la prueba, la protección dejó una sola CPU (a 46-47 C). No se ha visto la vuelta de la CPU al enfriarse ni la acción crítica a 85 C.
 - **Batería:** no se confirmó el apagado automático cuando la batería esté vacía.
 - **Tarjeta y cable:** alguna lectura del cable USB es dudosa; desde `p355m-41` se repite antes de mostrar "desconectado". La causa no se conoce.
+- **Bluetooth:** se verificó el enlace de la radio y las respuestas HCI, pero la página no aparece en Ajustes con la tarjeta 14 y el emparejamiento no se ha probado.
