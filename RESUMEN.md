@@ -2,11 +2,11 @@
 
 ## Versiones actuales
 
-- Base aceptada: kernel `p355m-65` e imagen `ipad-sd-18`, con rotación y Bluetooth verificados en la tablet.
-- Kernel `p355m-66b`: apagado verificado con cable desconectado.
-- Kernel `p355m-67`: Wi-Fi desde Ajustes construido, aún no probado en la tablet.
+- Base anterior: kernel `p355m-65` e imagen `ipad-sd-18`, con rotación y Bluetooth verificados en la tablet.
+- Tarjeta de 16 GB: 90 aplicaciones, partición iOS y partición de arranque; arranque sin PC verificado.
+- Últimos resultados: kernel `p355m-80`, con unión automática al Wi-Fi, ahorro WFI, vídeo H.264, sonido Bluetooth, funda y botones de volumen comprobados en la tablet.
 
-## Qué incluye cada kernel, 27 a 67
+## Qué incluye cada kernel, 27 a 77
 
 | Kernel | Qué añadió |
 |---|---|
@@ -52,6 +52,16 @@
 | `p355m-66` | Añadió sobre `p355m-65` el apagado y menú de arranque; no se debe arrancar por un puntero truncado en `ml_io_map`. |
 | `p355m-66b` | Corrigió sobre `p355m-66` la declaración de `ml_io_map`; el apagado quedó verificado con cable desconectado. |
 | `p355m-67` | Añade sobre `p355m-66b` Wi-Fi desde Ajustes; construido y listo para probar, no probado todavía en la tablet. |
+| `p355m-68` | Añade la protección por batería vacía: apagado automático y recuperación en pruebas simuladas. |
+| `p355m-69` | Añade ahorro configurable con `p3idle`; no hay medición de miliamperios en la tablet. |
+| `p355m-70` | Corrige el ancho del toque enviado por USB; no bastó para arrastrar. |
+| `p355m-71d` | Solo diagnóstico: registra cada evento de toque. |
+| `p355m-72` | Corrige los comentarios de punto y coma del ensamblador; los arrastres por USB quedaron verificados. |
+| `p355m-73` | Añade diagnóstico: muestra en qué espera un proceso. |
+| `p355m-74` | Añade diagnóstico: lista los servicios de I/O Kit ocupados. |
+| `p355m-75` | Al unirse a una red escucha primero su canal conocido. Con las opciones `wfi=1 p3idle=3` se verificó el ahorro. |
+| `p355m-76` | Añade límites RSSI; iOS se une a la red conocida por sí mismo. |
+| `p355m-77` | Publica cuántos usan cada superficie, necesario para que el vídeo no se sobrescriba. |
 
 ## Tarjetas, 15 a 18
 
@@ -61,6 +71,37 @@
 | `ipad-sd-16` | Claves Bluetooth por arranque y habilitación de la fila Bluetooth en MobileGestalt. | La página apareció y Bluetooth pudo encenderse; faltaba completar el arranque del transporte. |
 | `ipad-sd-17` | Añadió sobre la tarjeta 16 el cambio que evita el crash de audio por la ausencia de Skywalk. | Auriculares emparejados y conectados; Bluetooth quedó estable. |
 | `ipad-sd-18` | Añadió sobre la tarjeta 17 la corrección del apagado Bluetooth. | Encendido y apagado con el dedo desde Ajustes, y reconexión después de reiniciar, sin emparejar de nuevo. |
+| `ipad-sd-19` | Tarjeta de 16 GB con partición de arranque, menú y kernel 67. | Primera pantalla de bloqueo verificada; 90 aplicaciones quedaron en la partición iOS. |
+| `ipad-sd-21` | Correcciones de red, audio nulo, CoreImage y base multimedia. | Varias aplicaciones quedaron abiertas y los servicios principales estuvieron vivos en la tablet. |
+| `ipad-sd-23` | Añade sonido Bluetooth y H.264 sobre la tarjeta 21. | Verificada en la tablet: vídeo en Safari y YouTube, y sonido en auriculares. Después solo se cambia su partición de arranque (kernels 79 y 80). |
+
+## Wi-Fi desde Ajustes
+
+Ajustes muestra la lista, permite olvidar una red, detecta contraseña incorrecta y permite unir una red. La corrección de AirPort/Wi-Fi hace visible el estado activo. Antes de las correcciones se esperaban 300 s porque `IONetworkStack` estaba ausente; el límite nuevo redujo esa espera. Desde el kernel 76 la tablet se une sola a la red conocida.
+
+## Aplicaciones probadas
+
+| Aplicaciones | Estado | Motivo |
+|---|---|---|
+| Calendario, Fotos, Contactos, Reloj, Ajustes, Safari, 2048 | Abren | En uso sobre la tarjeta anterior o la tarjeta 21. |
+| Mail, Mensajes, Archivos, Música, Podcasts, Libros, FaceTime, Notas, Recordatorios | Abren | Después del servicio multimedia, la base de medios y CoreImage parcial. |
+| Noticias, Bolsa | Abren | Resultado posterior a la corrección de servicios. |
+| TV | Abre, página vacía | La página de la tienda no carga; causa sin investigar. |
+| App Store e iTunes Store | Sin confirmación completa | Las páginas quedan cargando o no llegan a contenido usable. |
+| Casa (Home) | Pantalla negra | Causa sin investigar. |
+| Mapas | No abre | La ruta usa VectorKit/Metal sin GPU disponible. |
+
+## Sonido y vídeo
+
+El servicio multimedia quedó vivo en la tarjeta 21 y reproduce señales silenciosas; las teclas y los inicios/paradas tienen estado parcial. El sonido Bluetooth se comprobó con auriculares reales el 24 de diciembre. El vídeo H.264 se reproduce en Safari y en YouTube a 360p. Los botones de volumen funcionan desde el kernel 80.
+
+## Batería y suspensión
+
+La protección simulada apaga iOS o el kernel al llegar a batería baja y permite volver al menú con el cable. Con `wfi=1`, la CPU pasó de 0 % de inactividad a 82-94 % encendida y 97-99 % con la pantalla apagada. En las pruebas nuevas la temperatura pasó de 58 a 41-46 grados. `p3idle=3` reduce el temporizador de pantalla de 1720 a 200 pulsaciones por segundo (pantalla apagada). El consumo en mA sin cable no se ha medido.
+
+## Arranque y apagado
+
+La tarjeta de 16 GB arranca sin PC con las tres teclas y llega al menú y a iOS. Un apagado con el cable desconectado deja la pantalla negra y el cable vuelve a iniciar el menú sin tocar el equipo. Android desde RAM sigue pendiente de decisión; no se debe usar Android normal hasta confirmar la protección del menú.
 
 ## Cómo se hace una ejecución
 
@@ -87,4 +128,4 @@
 - **Temperatura:** con el límite bajado a 43 C para la prueba, la protección dejó una sola CPU (a 46-47 C). No se ha visto la vuelta de la CPU al enfriarse ni la acción crítica a 85 C.
 - **Batería:** no se confirmó el apagado automático cuando la batería esté vacía.
 - **Tarjeta y cable:** alguna lectura del cable USB es dudosa; desde `p355m-41` se repite antes de mostrar "desconectado". La causa no se conoce.
-- **Bluetooth:** con las tarjetas 16-18 se verificaron encendido/apagado, búsqueda clásica y LE, emparejamiento y auriculares conectados. La reconexión con claves guardadas quedó verificada después de reiniciar sin emparejar de nuevo. Faltan sonido y entrada desde teclado. No hay Skywalk; el canal de audio compartido y el controlador de teclado siguen pendientes.
+- **Bluetooth:** con las tarjetas 16-18 se verificaron encendido/apagado, búsqueda clásica y LE, emparejamiento y auriculares conectados. La reconexión con claves guardadas quedó verificada después de reiniciar sin emparejar de nuevo. El sonido funciona desde la tarjeta 23. Falta la entrada desde teclado.

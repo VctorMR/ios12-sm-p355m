@@ -45,6 +45,16 @@
 | 24 de diciembre | Tarjetas 15-18 y kernels 54-65 | Verificado: se habilitó la página y el enlace Bluetooth, se completó el emparejamiento y se corrigieron las señales de rotación. | El transporte encontró errores 0x0c5b y en comandos del proveedor; al conectar audio apareció la ausencia de Skywalk. |
 | 24 de diciembre | kernel 65 y tarjeta 18 | Verificado: auriculares conectados, rotación correcta y reconexión después de reiniciar sin emparejar de nuevo. | Sonido e entrada por teclado siguen sin completar; faltan correcciones separadas. |
 | 24 de diciembre | v100 y kernel 66b | Verificado: menú de arranque, tecla de apagado y apagado con cable desconectado. | El arranque desde la tarjeta y la selección Android no están probados; un arranque Android normal puede retirar lk2nd. |
+| 24 de diciembre, 04:24 | Tarjeta de 16 GB, imagen 19 | Verificado: los 1175 bloques quedaron escritos; la partición iOS tiene 90 aplicaciones y la partición de arranque contiene el menú y el kernel 67. | El arranque sin PC quedó confirmado por la primera ejecución del usuario. |
+| 24 de diciembre, 05:09 | Kernel 72 | Verificado: el arrastre por USB volvió a funcionar después de corregir el punto y coma del ensamblador. | En el ensamblador de Apple para arm64, `;` empieza un comentario: se perdía la lectura del reloj. |
+| 24 de diciembre, 05:32-05:44 | Ajustes y kernels 75 | Verificado: la lista Wi-Fi, el olvido y la unión funcionan; una contraseña incorrecta muestra el aviso. | La espera de 300 s era `IONetworkStack`; fijar el límite corto abrió Ajustes sin esperar. |
+| 24 de diciembre, 06:17-06:26 | Kernels 75 con `wfi=1` | Verificado: inactividad 82-94 % con pantalla encendida y 97-99 % apagada; temperatura descendió de 58 a 41-46 grados. | La espera WFI estaba desactivada desde la corrección temprana y se había dejado de usar. |
+| 24 de diciembre, 07:06-07:17 | Imagen 21, kernel 75 | Verificado: los 1175 bloques se escribieron sin diferencias; mediaserverd siguió vivo y varias aplicaciones dejaron de cerrar. | Música, Libros y FaceTime usan ahora el servicio multimedia y la base creada; TV quedó con página vacía. |
+| 24 de diciembre, 07:31 | Kernel 76 | Verificado: iOS se une por sí mismo a la red conocida después de corregir los límites RSSI. | Sin respuesta a los límites de señal, el umbral quedaba en 0 y `wifid` descartaba la red. |
+| 24 de diciembre, 07:41 | Kernel 77 e imagen 23 | Verificado en el host: el decodificador H.264 usa el número de uso de IOSurface. | La reproducción se comprobó después en la tablet. |
+| 24 de diciembre, 08:07 | Kernel 77, tarjeta 23 | Verificado: primer vídeo H.264 en la tablet, con imagen, colores y movimiento correctos. | En ese primer arranque el Wi-Fi fue muy lento hasta apagar y encender Bluetooth; no se repitió en los siguientes y la causa sigue abierta. |
+| 24 de diciembre, 08:41 | Kernel 79 | Verificado por el usuario: sonido Bluetooth, YouTube a 360p y funda con imán. | La primera versión de la funda (kernel 78) no encendía al abrir: consultaba un estado que no cambia cuando iOS apaga la pantalla. |
+| 24 de diciembre, 08:54 | Kernel 80 | Verificado: los botones de volumen muestran y cambian el nivel sin bloquear la interfaz. | Estaban desactivados desde que faltaba `mediaserverd`. La prueba se hizo enviando la tecla por USB. |
 
 ## Causas principales y correcciones
 

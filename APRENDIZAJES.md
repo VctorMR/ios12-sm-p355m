@@ -61,3 +61,15 @@ El acelerómetro respondió en el bus y publicó orientación a iOS. El primer m
 ## Control USB, apagado y arranque
 
 El canal UDP sobre USB quedó verificado para pantalla, toque, log y final manual. El menú v100 quedó verificado con "Power off"; el apagado real quedó verificado con el cable desconectado. El arranque desde la tarjeta no está probado. Un arranque normal de Android puede reconstruir o quitar lk2nd de RECOVERY, por lo que no se debe usar hasta establecer la protección necesaria.
+
+## Wi-Fi desde Ajustes
+
+Olvidar una red elimina su entrada y permite elegir otra; una contraseña incorrecta muestra el aviso. La espera larga dependía de `IONetworkStack` y no de una falta de hardware. El límite corto abre Ajustes sin los 300 s de espera. Dos fallos más: el controlador a veces no oía la red en su pasada rápida (ahora escucha primero el canal conocido), y no contestaba a la petición de los límites de señal; `wifid` tomaba un umbral de 0 dBm y descartaba todas las redes al unirse sola. El registro propio de `wifid`, activado con un archivo de ajustes, lo mostró en una línea.
+
+## Reposo del procesador
+
+Una medida de emergencia (no dormir, `wfi=0`) siguió puesta después de corregir la causa real del cuelgue. Los cuatro núcleos trabajaron al 100 % durante días. Los contadores de reposo lo descubrieron: conviene medir antes de optimizar y revisar los apaños antiguos cuando se arregla su causa.
+
+## Costo de tiempo
+
+Preparar la tarjeta de 16 GB ocupó 149 s y una escritura completa tomó unos 26 minutos. Conservar la tarjeta evita repetir el trabajo inicial y la espera de 300 s consumía varios minutos al arrancar antes de la corrección. Las pruebas largas hay que ejecutarlas sin escribir cambios nuevos a ciegas: primero una tarjeta, luego una sola corrección.

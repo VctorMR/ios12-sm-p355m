@@ -2,7 +2,9 @@
 
 Este proyecto pretende portar el iOS 12.5.7 de iPad al Samsung SM-P355M con SoC MSM8916. El arranque se hace desde RAM, con lk2nd cargado en memoria, y el sistema iOS usa una microSD; la memoria interna no se escribe ni se modifica.
 
-Base aceptada para arranque, rotación y Bluetooth: kernel `p355m-65` e imagen `ipad-sd-18`. El kernel `p355m-66b` añadió apagado y reinicio verificados; `p355m-67` añade Wi-Fi desde Ajustes y aún no se ha probado en la tablet.
+Base para arranque desde RAM, rotación y Bluetooth: kernel `p355m-65` e imagen `ipad-sd-18`.
+Los kernels `p355m-68` a `p355m-77` añaden batería, ahorro, toques, correcciones de sistema y Wi-Fi.
+La tarjeta de 16 GB tiene 90 aplicaciones, partición iOS y partición de arranque.
 
 El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado siguiente distingue entre pruebas verificadas en tablet, resultados parciales y trabajo aún pendiente.
 
@@ -23,14 +25,15 @@ El equipo funciona con XNU 18.7.0 y una interfaz de iPad de 768x1024. El estado 
 | CPU vuelve después de enfriarse | No verificado | No se confirmó la vuelta de la CPU secundaria después de enfriarse. |
 | Red por USB | Verificado | Internet por PC con NCM y dirección obtenida por DHCP. |
 | Wi-Fi fijado en la tarjeta | Verificado | El usuario confirmó navegación con la red USB desactivada; la red estaba fijada en la tarjeta y Ajustes no la controlaba. |
-| Wi-Fi desde Ajustes | Preparado, no probado | El kernel 67 implementa selección, búsqueda y asociación; aún no se ha probado en la tablet. |
+| Wi-Fi desde Ajustes | Verificado parcialmente | El kernel 76 une la red conocida por sí mismo; la primera espera llegó a 300 s y quedó reducida por la corrección 113. |
 | Bluetooth encendido, búsqueda y emparejamiento | Verificado | Con el kernel 65 y la tarjeta 18 se verificaron encendido/apagado, búsqueda clásica y LE, emparejamiento y auriculares conectados. |
 | Reconexión Bluetooth tras reiniciar | Verificado | Los auriculares se reconectaron con las claves guardadas sin emparejar de nuevo. |
-| Sonido Bluetooth | No verificado | La conexión no usa la tubería Skywalk ausente; falta completar el anillo compartido y la ruta de audio. |
+| Sonido Bluetooth | Verificado | El 24 de diciembre se oyó correctamente en auriculares reales (kernel 79, tarjeta 23), también con vídeo de YouTube. |
 | Entrada por teclado Bluetooth | No verificado | El emparejamiento no crea `IOHIDResource`; no se confirmó escritura con teclado. |
 | Radio | Parcial | Alimentación, firmware 1.5.1.2, calibración, respuestas HCI de Bluetooth y escaneo pasivo de 31 redes quedaron verificados. |
-| Sonido y volumen | No verificados | Los botones de volumen se leen; no se confirmó reproducción ni volumen multimedia completo. |
-| Vídeo | No verificado | No se confirmó reproducción de vídeo. |
+| Sonido y volumen | Parcial | Los botones de volumen muestran y cambian el nivel (kernel 80, `p355m_keys=2`). El altavoz y la toma de auriculares siguen sin sonido. |
+| Vídeo | Verificado parcialmente | H.264 se reproduce en Safari y YouTube a 360p, con 20-25 imágenes por segundo en pantalla. Falta medir 480p y 720p; dibujar la pantalla gasta más procesador que decodificar. |
+| Funda con imán | Verificado | Cerrar bloquea y apaga la pantalla; abrir la enciende y desbloquea (kernel 79, sensor en GPIO 52). |
 | GPU | No probado | La implementación gráfica de Adreno no se realizó; queda al final. |
 | iPadOS 13 | Solo estudio | Puede quedar como experimento posterior, no como sustituto del sistema actual. |
 
