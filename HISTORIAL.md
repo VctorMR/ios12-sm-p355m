@@ -1,0 +1,49 @@
+# Historial de pruebas del 2026-12-23
+
+## Línea temporal
+
+| Hora | Etapa | Resultado | Aprendizaje |
+|---|---|---|---|
+| 00:02 | Primera escritura del sistema iOS en la tarjeta | Verificado: montaje de escritura y creación del journal; no llegó a launchd. | La tarjeta recibe escritura, pero el arranque inicial puede ser lento y ocupar tiempo. |
+| 00:07 | stage6b, 1 CPU | Verificado: launchd y SpringBoard llegaron vivos; no presentó panel. | Apple userland puede arrancar antes de la salida gráfica. |
+| 00:13-00:23 | stage6c | Verificado: llegaron frames vacíos y SpringBoard reinició 16 veces. | SpringBoard fallaba al convertir una superficie; era distinto de un problema de modem. |
+| 08:44-08:55 | stage6c, segunda ejecución | Verificado: SpringBoard quedó vivo toda la ejecución; no presentó panel. | La corrección de wallpaper funcionó, pero la tarjeta siguió siendo el principal cuello de botella. |
+| 09:21-09:31 | stage8b | Verificado: home screen, toque y desbloqueo por botón. | El táctil BT532 y el botón principal quedaron operativos. |
+| 09:38-09:58 | stage8c | Verificado: apps, Ajustes y notificaciones parciales; sin arranque estable completo. | El sistema iOS iPhone tenía muchos límites de interfaz y activos incorrectos. |
+| 10:20-10:40 | stage9b | Verificado: tarjeta a 50 MHz y arranque iPad parcial; se encontró una corrupción por memoria física. | La corrección debía aplicarse al caller después de vaciar la cola. |
+| 11:40-12:03 | stage16a | Verificado: Apple logo sin llegar al inicio; congelamiento inicial. | El bucle de caché podía consumir el tiempo previsto sin llegar a WFI. |
+| 13:35-13:37 | stage22t | Verificado: pasó el punto de congelamiento y llegó a SpringBoard. | `p355m-26` eliminó el congelamiento inicial observado. |
+| 14:33-14:53 | stage22a run 1 | Verificado: iPad llegó a pantalla de bloqueo y completó 20 minutos; Ajustes no abrió. | El arranque inicial tardó por trabajo de primer inicio y persistencia de la tarjeta. |
+| 14:54-15:14 | stage22a run 2 | Verificado: pantalla de bloqueo en 3 minutos 20 segundos sin reparar tarjeta. | Conservar la tarjeta evita repetir trabajo de primer inicio. |
+| 15:15-15:35 | stage39a run 1 | Verificado: Ajustes abrió dos veces; se encontró un diccionario con un valor nulo. | La entrada de ajustes fallaba por un icono Wallet ausente en caché. |
+| 15:46-16:06 | stage39a run 2 | Verificado: Ajustes y iconos corrigieron parcialmente; hubo panic en diagnósticos después de casi 20 minutos. | Los volcados periódicos causaban el panic y debían desactivarse por defecto. |
+| 16:27-16:38 | stage28t | Verificado: bloqueo manual produjo panic `Wake reason is empty`. | No bloquear la pantalla hasta la corrección de suspensión. |
+| 17:29-17:49 | stage30k run 1 | Verificado: iconos reales, power lock/unlock, 20 minutos y 2048 fallaba al iniciar. | El juego tenía una estructura del objeto base incorrecta. |
+| 17:54-18:00 | stage30b | Verificado: batería no llegaba al usuario ni al log. | El driver de batería no coincidía con MSM8916. |
+| 18:06 | stage32a | Verificado: watchdog armado a 23 segundos pasó 120 segundos sin falso reinicio. | El watchdog estaba preparado, pero aún no se probó su acción al congelar. |
+| 18:09-18:29 | stage33d | Verificado: 2048 abrió y se jugó; se completaron 20 minutos. | El arrastre seguía cancelado por el watchdog de toque. |
+| 18:32-18:35 | stage32b/c | Verificado: CPU 1 entró en línea; iOS arrancó con 2 CPU y completó 120 segundos. | La iniciación de SMP y las IPIs funcionan; `logd` sigue bajo observación. |
+| 18:37-18:43 | stage35b | Verificado: batería 88 %, 4171 mV, -114 mA y pantalla retroiluminada. | La corrección de batería funcionó; `logd` murió de nuevo. |
+| 19:04-19:24 | stage37h | Verificado: 20 minutos, batería y temperatura; el apagado de pantalla respondió a power/Home. | La regla táctil de despertar estaba mal y hacía volver una imagen oscura. |
+| 19:29-19:35 | stage38a | Verificado: 1 CPU, 6 minutos, sin muerte de `logd` ni otros abortos. | La corrección de reloj de microsegundos eliminó las muertes observadas. |
+| 19:36-19:41 | stage38s | Verificado: 2 CPU, 5 minutos, sin abortos; FPS mediano 13 y máximo 21. | Dos CPU dan una mejora visible, pero las muestras son pocas. |
+| 19:43-20:03 | stage38t | Verificado: 20 minutos con 2 CPU, 14/30 FPS, batería descendiendo lentamente. | La batería y el límite largo son más estables con 2 CPU. |
+| 20:10-20:15 | stage41h | Verificado: protección térmica aparcó la CPU 1 a 46-47 C, con el límite bajado a 43 C para la prueba. | La acción automática de 1 CPU funciona; el límite crítico no se probó. |
+| 20:18-20:23 | stage41q | Verificado: 4 CPU en línea y mejora de FPS; escritura incompleta al vencimiento. | La cola HFS/Journal era el principal coste de escritura. |
+| 20:26-20:47 | stage41r | Verificado: 20 minutos, 4 CPU, 57-58 C, mediana 17 FPS y máximo 36. | El nuevo límite de 4 CPU fue estable en esa ejecución. |
+| 20:50-20:57 | stage42s | Verificado: menos escritura y menos espera de tarjeta; búfer HFS de 655360 bytes confirmado. | La sincronización y el búfer mayor redujeron el coste de tarjeta. |
+| 21:13-21:19 | stage43c | Verificado: Safari confirmó arreglo y copia de panel más rápida. | Part copy y lectura anticipada redujeron mucho el coste de copia. |
+| 21:22-21:29 | stage43s | Verificado: no hubo abortos y la copia bajó a 1,1 ms por frame. | El dibujo de iOS quedó como principal parte de cada frame. |
+| 21:41-21:48 | stage44p | Verificado: profiler recogió costes de backboardd y 59 % de trabajo de helpers. | Ajustes cerró al abrir Contactos y Siri siguió abortando. |
+
+## Causas principales y correcciones
+
+- **Congelamiento inicial:** un bucle de caché y acarreo de 32 bits dentro de un registro de 64 bits bloqueaba el arranque. Fue corregido por `p355m-26`, que evita ese camino y desactiva WFI por defecto. Verificado en tablet y QEMU.
+- **Panic por suspensión:** el apagado real no estaba desactivado y un `Wake reason` vacío producía un panic. Fue corregido por el código de botones y suspensión de `p355m-30k`. Verificado en tablet.
+- **Panic por diagnósticos:** seguía un puntero liberado al escribir el estado de puertos/tareas. `p355m-27` desactivó esos volcados por defecto. Verificado en tablet.
+- **Ajustes:** Wallet era nulo porque el icono de escala 1 no estaba en la caché. `ipad-sd-4` corrigió el diccionario y `stage39a run 2` confirmó que Ajustes volvió a abrir.
+- **Safari:** faltaba `AppleM2ScalerCSCDriver` y WebCore no comprobaba el resultado nulo. `ipad-sd-10` cambió una instrucción en la caché compartida; el arreglo quedó confirmado en tablet.
+- **Muerte de logd:** `rtclock_usec_divisor` se redondeaba mal y hacía llegar 256 eventos a un sitio que no esperaba más. `56-usec.patch` corrigió el divisor. `p355m-38` quedó confirmado en tablet con 1, 2 y 4 CPU.
+- **Arrastre de iconos:** el proceso del arrastre lo cancelaba si el primer toque tardaba más de 2 s. `ipad-sd-9` subió ese límite a 20 s y el usuario confirmó que los iconos se mueven. La animación de temblor se quitó a propósito.
+- **Escritura excesiva:** el búfer HFS era 128 KB aunque el cálculo esperado era 640 KB. `p355m-42` corrigió el tamaño y confirmó menos comandos y esperas.
+- **Dibujo lento:** las copias completas esperaban reglas y usaban una sola vía de memoria. `p355m-43` añadió región cambiada, prefetch, ticks exactos y dos CPU en copias grandes; las mediciones quedaron verificadas.
