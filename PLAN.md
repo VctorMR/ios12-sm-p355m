@@ -7,5 +7,5 @@
 ## Aparcado
 
 - iCloud y otros servicios de Apple.
-- Aplicaciones web pesadas, como Instagram.
+- Vídeo de YouTube dentro del navegador: en una aplicación propia va bien.
 - Otros modelos de tablet.
