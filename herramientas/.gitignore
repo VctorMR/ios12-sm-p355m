@@ -1,0 +1,9 @@
+paquete/
+copias/
+python/
+platform-tools/
+__pycache__/
+*.img
+*.ext2
+*.hfs
+*.adt

@@ -84,3 +84,18 @@
 - **Escritura excesiva:** el búfer HFS era 128 KB aunque el cálculo esperado era 640 KB. `p355m-42` corrigió el tamaño y confirmó menos comandos y esperas.
 - **Dibujo lento:** las copias completas esperaban reglas y usaban una sola vía de memoria. `p355m-43` añadió región cambiada, prefetch, ticks exactos y dos CPU en copias grandes; las mediciones quedaron verificadas.
 - **Reparto de trabajo:** `ipad-sd-11` pasó de 16,8 a 22,0 FPS ponderados con uso similar. La tarjeta `ipad-sd-12` llegó a 39 FPS en una ejecución dominada por 2048, pero la ganancia no se puede atribuir a la tarjeta por falta de una comparación fija. El Centro de Control no fue medido y el propietario considera mejor el rendimiento.
+
+## Del 25 de diciembre de 2026 al 2 de enero de 2027
+
+- **GPU:** iOS dibuja con la Adreno 306 mediante OpenGL ES.
+- **Memoria interna:** iOS, sus datos, el arranque y la copia para reinstalar viven en el chip. Ya no hace falta la microSD.
+- **Chip de vídeo:** el vídeo H.264 se decodifica por hardware.
+- **Fondos de pantalla rotos:** las imágenes de 2524x2524 no cabían en el tope de 16 MB por objeto de la GPU, y el oscurecido usaba Metal.
+- **Aplicaciones que no abrían con muchas abiertas:** la memoria de la GPU (224 MB) se llenaba. Ahora se cierra la aplicación dormida que lleva más tiempo sin usarse.
+- **Vídeo lento en el navegador:** Yozora rehacía unas 80 piezas de la página 6 veces por segundo, casi todas iguales. Ahora se reutilizan.
+- **iOS con menos memoria de la debida:** al acortar la línea de arranque se quitó la opción de memoria. El kernel la tenía entre sus valores, pero quien reparte la memoria es el cargador y no los ve. iOS pasó de 1790 a 1280 MB durante un día. Ahora el cargador entiende `p3def=4`.
+- **Memoria sin comprimir:** en un iPad, el árbol de dispositivos pide el compresor; el nuestro no lo hacía. Las páginas de las aplicaciones se quedaban fijas en la RAM, 564 MB con solo el navegador abierto.
+- **Cierre al guardar una imagen en el navegador:** a Yozora le faltaban los textos que explican por qué pide acceso a Fotos, cámara y micrófono.
+- **Cierre de `bluetoothd` tras reinstalar:** al acabar el asistente inicial, el programa de Apple avisa a un objeto ya borrado. Ahora lo conserva.
+- **Idiomas del teclado:** solo inglés y español. Ahorra unos 520 MB.
+- **Pantalla azul al arrancar:** era el fondo de diagnóstico de nuestro cargador.
